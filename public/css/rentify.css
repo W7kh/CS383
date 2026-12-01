@@ -1,0 +1,122 @@
+/*
+ * Rentify theme  [Additional]
+ * Bootstrap 5.3 is loaded from the CDN (bootstrap.min.css or bootstrap.rtl.min.css).
+ * This file only re-applies the colours and font of the PrimeDrive_BS5 template
+ * (orange #ff8600, maroon #611c11, Maven Pro) on top of it, so the same look works in LTR and RTL.
+ */
+
+:root {
+    --bs-primary: #ff8600;
+    --bs-primary-rgb: 255, 134, 0;
+    --bs-primary-text-emphasis: #663600;
+    --bs-primary-bg-subtle: #ffe7cc;
+    --bs-primary-border-subtle: #ffcf99;
+
+    --bs-secondary: #611c11;
+    --bs-secondary-rgb: 97, 28, 17;
+
+    --bs-info: #d4e4f4;
+    --bs-info-rgb: 212, 228, 244;
+
+    /* Links use a darker orange than the template (#ff8600) so text on white meets
+       WCAG AA contrast (4.5:1). Orange stays the same for buttons and backgrounds. */
+    --bs-link-color: #b35900;
+    --bs-link-color-rgb: 179, 89, 0;
+    --bs-link-hover-color: #8a4400;
+    --bs-link-hover-color-rgb: 138, 68, 0;
+
+    --bs-body-font-family: "Maven Pro", sans-serif;
+}
+
+/* Arabic font when the page is right-to-left */
+html[dir="rtl"] {
+    --bs-body-font-family: "Cairo", "Maven Pro", sans-serif;
+}
+
+/* ---- Buttons (values copied from the template's compiled theme) ---- */
+.btn-primary {
+    --bs-btn-color: #000;
+    --bs-btn-bg: #ff8600;
+    --bs-btn-border-color: #ff8600;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: #ff9826;
+    --bs-btn-hover-border-color: #ff921a;
+    --bs-btn-focus-shadow-rgb: 217, 114, 0;
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: #ff9e33;
+    --bs-btn-active-border-color: #ff921a;
+    --bs-btn-disabled-color: #000;
+    --bs-btn-disabled-bg: #ff8600;
+    --bs-btn-disabled-border-color: #ff8600;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #b35900;   /* readable on white; the dark navbar overrides it below */
+    --bs-btn-border-color: #ff8600;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: #ff8600;
+    --bs-btn-hover-border-color: #ff8600;
+    --bs-btn-focus-shadow-rgb: 255, 134, 0;
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: #ff8600;
+    --bs-btn-active-border-color: #ff8600;
+}
+
+/* On the dark navbar the bright template orange is the readable one. */
+.navbar .btn-outline-primary {
+    --bs-btn-color: #ff8600;
+}
+
+/* ---- Components whose colours Bootstrap hard-codes as blue ---- */
+.form-control:focus,
+.form-select:focus {
+    border-color: #ffc380;
+    box-shadow: 0 0 0 0.25rem rgba(255, 134, 0, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: #ff8600;
+    border-color: #ff8600;
+}
+
+.pagination {
+    --bs-pagination-color: #b35900;
+    --bs-pagination-active-color: #000;
+    --bs-pagination-hover-color: #cc6b00;
+    --bs-pagination-focus-color: #cc6b00;
+    --bs-pagination-active-bg: #ff8600;
+    --bs-pagination-active-border-color: #ff8600;
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(255, 134, 0, 0.25);
+}
+
+.list-group {
+    --bs-list-group-active-bg: #ff8600;
+    --bs-list-group-active-border-color: #ff8600;
+    --bs-list-group-active-color: #000;
+}
+
+.dropdown-menu {
+    --bs-dropdown-link-active-bg: #ff8600;
+    --bs-dropdown-link-active-color: #000;
+}
+
+/* ---- Template helpers ---- */
+
+/* Negative margin used by the "about" box (Bootstrap 5.3 CDN does not ship negative margins).
+   In RTL the box overlaps the image from the other side. */
+@media (min-width: 992px) {
+    .ms-lg-n5 { margin-left: -3rem !important; }
+    html[dir="rtl"] .ms-lg-n5 { margin-left: 0 !important; margin-right: -3rem !important; }
+}
+
+/* Short orange underline under section titles */
+.title-bar {
+    width: 4rem;
+    height: 0.25rem;
+}
+
+/* Car photos keep the template's 4:3 ratio */
+.car-card-img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}

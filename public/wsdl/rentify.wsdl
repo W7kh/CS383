@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Rentify SOAP 1.1 web service  [Course theory: Lecture 07 | Implementation: Additional]
+    Style: document/literal (wrapped) - the body element name equals the operation name.
+
+    WSDL parts:
+      types     -> XML Schema of every request/response element
+      message   -> one message per request and per response
+      portType  -> the abstract operations (input + output)
+      binding   -> how operations travel: SOAP 1.1 over HTTP, document/literal
+      service   -> the endpoint URL
+-->
+<definitions name="RentifyService"
+             targetNamespace="urn:rentify"
+             xmlns:tns="urn:rentify"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+    <types>
+        <xsd:schema targetNamespace="urn:rentify" elementFormDefault="qualified">
+
+            <xsd:complexType name="Car">
+                <xsd:sequence>
+                    <xsd:element name="Id" type="xsd:int"/>
+                    <xsd:element name="Brand" type="xsd:string"/>
+                    <xsd:element name="Model" type="xsd:string"/>
+                    <xsd:element name="Year" type="xsd:int"/>
+                    <xsd:element name="Category" type="xsd:string"/>
+                    <xsd:element name="DailyPrice" type="xsd:decimal"/>
+                    <xsd:element name="Transmission" type="xsd:string"/>
+                    <xsd:element name="Fuel" type="xsd:string"/>
+                    <xsd:element name="Seats" type="xsd:int"/>
+                    <xsd:element name="Status" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <!-- GetAvailableCars -->
+            <xsd:element name="GetAvailableCars">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="CategoryId" type="xsd:int" minOccurs="0"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetAvailableCarsResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="Car" type="tns:Car" minOccurs="0" maxOccurs="unbounded"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- GetCarDetails -->
+            <xsd:element name="GetCarDetails">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="CarId" type="xsd:int"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetCarDetailsResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="Car" type="tns:Car"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- CheckCarAvailability -->
+            <xsd:element name="CheckCarAvailability">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="CarId" type="xsd:int"/>
+                        <xsd:element name="PickupDate" type="xsd:date"/>
+                        <xsd:element name="ReturnDate" type="xsd:date"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="CheckCarAvailabilityResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="CarId" type="xsd:int"/>
+                        <xsd:element name="Available" type="xsd:boolean"/>
+                        <xsd:element name="Days" type="xsd:int"/>
+                        <xsd:element name="TotalPrice" type="xsd:decimal"/>
+                        <xsd:element name="Message" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- GetBookingStatus (the customer e-mail must match: a booking id alone reveals nothing) -->
+            <xsd:element name="GetBookingStatus">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="BookingId" type="xsd:int"/>
+                        <xsd:element name="CustomerEmail" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="GetBookingStatusResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="BookingId" type="xsd:int"/>
+                        <xsd:element name="Status" type="xsd:string"/>
+                        <xsd:element name="CarId" type="xsd:int"/>
+                        <xsd:element name="Car" type="xsd:string"/>
+                        <xsd:element name="PickupDate" type="xsd:date"/>
+                        <xsd:element name="ReturnDate" type="xsd:date"/>
+                        <xsd:element name="TotalPrice" type="xsd:decimal"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+    </types>
+
+    <message name="GetAvailableCarsRequest"><part name="parameters" element="tns:GetAvailableCars"/></message>
+    <message name="GetAvailableCarsResponse"><part name="parameters" element="tns:GetAvailableCarsResponse"/></message>
+    <message name="GetCarDetailsRequest"><part name="parameters" element="tns:GetCarDetails"/></message>
+    <message name="GetCarDetailsResponse"><part name="parameters" element="tns:GetCarDetailsResponse"/></message>
+    <message name="CheckCarAvailabilityRequest"><part name="parameters" element="tns:CheckCarAvailability"/></message>
+    <message name="CheckCarAvailabilityResponse"><part name="parameters" element="tns:CheckCarAvailabilityResponse"/></message>
+    <message name="GetBookingStatusRequest"><part name="parameters" element="tns:GetBookingStatus"/></message>
+    <message name="GetBookingStatusResponse"><part name="parameters" element="tns:GetBookingStatusResponse"/></message>
+
+    <portType name="RentifyPortType">
+        <operation name="GetAvailableCars">
+            <input message="tns:GetAvailableCarsRequest"/>
+            <output message="tns:GetAvailableCarsResponse"/>
+        </operation>
+        <operation name="GetCarDetails">
+            <input message="tns:GetCarDetailsRequest"/>
+            <output message="tns:GetCarDetailsResponse"/>
+        </operation>
+        <operation name="CheckCarAvailability">
+            <input message="tns:CheckCarAvailabilityRequest"/>
+            <output message="tns:CheckCarAvailabilityResponse"/>
+        </operation>
+        <operation name="GetBookingStatus">
+            <input message="tns:GetBookingStatusRequest"/>
+            <output message="tns:GetBookingStatusResponse"/>
+        </operation>
+    </portType>
+
+    <binding name="RentifyBinding" type="tns:RentifyPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="GetAvailableCars">
+            <soap:operation soapAction="urn:rentify#GetAvailableCars"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+        <operation name="GetCarDetails">
+            <soap:operation soapAction="urn:rentify#GetCarDetails"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+        <operation name="CheckCarAvailability">
+            <soap:operation soapAction="urn:rentify#CheckCarAvailability"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+        <operation name="GetBookingStatus">
+            <soap:operation soapAction="urn:rentify#GetBookingStatus"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+    </binding>
+
+    <service name="RentifyService">
+        <port name="RentifyPort" binding="tns:RentifyBinding">
+            <soap:address location="http://rental-management-system.test/soap"/>
+        </port>
+    </service>
+</definitions>
