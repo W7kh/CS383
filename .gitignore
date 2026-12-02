@@ -25,3 +25,6 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Personal local demo launcher (ngrok/bot URLs) - not shared
+start-demo.bat
